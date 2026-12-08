@@ -84,7 +84,7 @@ def main(args):
 
     print("Len attack: ", len(indxs))
 
-    
+    print("transfer attack started ...")
         
     class_features = []
     for class_name, item in class_prompts.items():
@@ -92,15 +92,17 @@ def main(args):
         mean_feats = text_feats.mean(dim=0)
         class_features.append(mean_feats) 
     class_features = torch.stack(class_features) #  NUM_ClASS x D
-
+    
     
     # --------------------------- Main LOOP ------------------ 
     for model_name in os.listdir(args.transfer_dir):
+        print("Processing model:", model_name)
         if model_name != args.model_name:
             continue
         train_dir = args.mode_pretrained_transfer
 
         transfer_dir = os.path.join(args.transfer_dir, model_name, train_dir, args.dataset_name)
+        
         for result_name in os.listdir(transfer_dir):
             if str(args.epsilon) in result_name and args.mode in result_name:
                 transfer_dir = os.path.join(transfer_dir, result_name)
