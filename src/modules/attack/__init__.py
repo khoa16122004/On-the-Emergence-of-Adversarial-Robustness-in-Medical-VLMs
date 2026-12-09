@@ -10,6 +10,7 @@ from .attack import (
     BaseAttack,
     ES_1_Lambda,    
     PGDAttack,
+    APGDAttack,
     CEM_Attack,
     ESGD_Attack,
     NES_Attack,
@@ -35,14 +36,15 @@ __version__ = "0.1.0"
 
 # Define what should be imported with "from models import *"
 __all__ = [
-    BaseAttack,
-    ES_1_Lambda,    # ESAttack,
-    PGDAttack,
-    EvaluatePerturbation,
-    ESGD_Attack,
-    clamp_eps,
-    project_delta,
-    NES_Attack,
-    GridES_1_Lambda
-
+    "BaseAttack",
+    "ES_1_Lambda",
+    "PGDAttack",
+    "APGDAttack",
+    "CEM_Attack",
+    "EvaluatePerturbation",
+    "ESGD_Attack",
+    "clamp_eps",
+    "project_delta",
+    "NES_Attack",
+    "GridES_1_Lambda",
 ]

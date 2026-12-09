@@ -15,7 +15,7 @@ nvidia-smi -L
 
 
 # ============================ Conda env ========================================
-source /home/khoatn/miniconda3/etc/profile.d/conda.sh
+source /datastore/khoatn/miniconda3/etc/profile.d/conda.sh
 conda activate KBS_SSL
 cd /datastore/khoatn/Gradient_based_ES_for_Attack_MedVLM
 export CUDA_MPS_PIPE_DIRECTORY=/tmp/nvidia-mps-job$SLURM_JOB_ID
