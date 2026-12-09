@@ -29,7 +29,7 @@ python main_attack.py \
     --epsilon 0.03 \
     --norm linf \
     --APGD_steps 100 \
-    --n_restarts 5 \
+    --n_restarts 1 \
     --eot_iter 1 \
     --rho 0.75 \
     --mode post_transform \
@@ -45,7 +45,7 @@ python main_attack.py \
     --epsilon 0.03 \
     --norm linf \
     --APGD_steps 100 \
-    --n_restarts 5 \
+    --n_restarts 1 \
     --eot_iter 1 \
     --rho 0.75 \
     --mode pre_transform \
