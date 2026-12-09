@@ -140,6 +140,118 @@ class PGDAttack(BaseAttack):
         }
 
 
+class PGDRandomRestartAttack(BaseAttack):
+    def __init__(
+        self,
+        evaluator,
+        eps=8 / 255,
+        alpha=0.01,
+        norm="linf",
+        steps=100,
+        num_restart=1,
+        seed=0,
+        device=None,
+    ):
+        super().__init__(evaluator, eps, norm, device)
+        self.alpha = float(alpha)
+        self.steps = int(steps)
+        self.num_restart = int(num_restart)
+        self.seed = int(seed)
+
+        if self.steps < 1:
+            raise ValueError("steps must be positive")
+        if self.num_restart < 1:
+            raise ValueError("num_restart must be positive")
+
+        self.norm = self.norm.lower()
+        if self.norm not in {"linf", "l2"}:
+            raise ValueError("PGD supports only 'linf' and 'l2' norms")
+
+    def _project(self, delta):
+        delta = project_delta(delta, self.eps, self.norm)
+        return torch.clamp(
+            delta,
+            min=-self.evaluator.img_tensor,
+            max=1.0 - self.evaluator.img_tensor,
+        )
+
+    def _random_delta(self, generator):
+        if self.norm == "linf":
+            delta = 2 * torch.rand(
+                self.evaluator.img_tensor.shape,
+                device=self.device,
+                generator=generator,
+            ) - 1
+            delta *= self.eps
+        else:
+            delta = torch.randn(
+                self.evaluator.img_tensor.shape,
+                device=self.device,
+                generator=generator,
+            )
+            flat_norm = delta.flatten(1).norm(p=2, dim=1).view(-1, 1, 1, 1)
+            delta *= self.eps / flat_norm.clamp_min(1e-12)
+        return self._project(delta)
+
+    def run(self):
+        generator = torch.Generator(device=self.device)
+        generator.manual_seed(self.seed)
+
+        best_delta = None
+        best_margin = float("inf")
+        best_l2 = None
+        success_evaluation = None
+        history = []
+        num_evaluation = 0
+
+        for _ in range(self.num_restart):
+            delta = self._random_delta(generator)
+
+            for _ in range(self.steps):
+                delta_for_grad = delta.detach().requires_grad_(True)
+                margin, l2 = self.evaluator.evaluate_whitebox(delta_for_grad)
+                num_evaluation += 1
+                current_margin = float(margin.item())
+
+                if current_margin < best_margin:
+                    best_delta = delta.detach().clone()
+                    best_margin = current_margin
+                    best_l2 = float(l2.item())
+                history.append((num_evaluation, best_margin))
+
+                if current_margin < 0 and success_evaluation is None:
+                    success_evaluation = num_evaluation
+
+                gradient = torch.autograd.grad(margin.sum(), delta_for_grad)[0]
+                if self.norm == "linf":
+                    direction = gradient.sign()
+                else:
+                    gradient_norm = gradient.flatten(1).norm(p=2, dim=1).view(
+                        -1, 1, 1, 1
+                    )
+                    direction = gradient / gradient_norm.clamp_min(1e-12)
+                delta = self._project(delta - self.alpha * direction)
+
+            final_margin, final_l2 = self.evaluator.evaluate_whitebox(delta)
+            num_evaluation += 1
+            final_margin_value = float(final_margin.item())
+            if final_margin_value < best_margin:
+                best_delta = delta.detach().clone()
+                best_margin = final_margin_value
+                best_l2 = float(final_l2.item())
+            history.append((num_evaluation, best_margin))
+            if final_margin_value < 0 and success_evaluation is None:
+                success_evaluation = num_evaluation
+
+        return {
+            "best_delta": best_delta,
+            "best_margin": best_margin,
+            "history": history,
+            "success_evaluation": success_evaluation,
+            "l2": best_l2,
+        }
+
+
 class APGDAttack(BaseAttack):
     def __init__(
         self,
