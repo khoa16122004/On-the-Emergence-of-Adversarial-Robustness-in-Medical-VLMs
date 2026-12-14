@@ -165,10 +165,14 @@ class MedCLIPModel(VisionLanguageModel):
             repo_id = "" # will public when accepted
             if self.mode_pretrained == "scratch":    
                 file_name = "medclip.pt"
+            elif self.mode_pretrained == "scratch++":
+                file_name = "medclip_scratch++.pth"
             elif self.mode_pretrained == "ssl":
                 file_name = "medclip_ssl_finetuning.pth"
             elif self.mode_pretrained == "at":
                 file_name = "medclip_AT.pth"
+            else:
+                raise ValueError(f"Unsupported pretrained mode: {self.mode_pretrained}")
 
             local_path = hf_hub_download(
                 repo_id=repo_id,

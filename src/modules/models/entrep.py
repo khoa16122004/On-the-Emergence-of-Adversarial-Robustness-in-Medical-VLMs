@@ -511,10 +511,14 @@ class ENTRepModel(nn.Module):
             repo_id = "" # will public when accepted
             if self.mode_pretrained == "scratch":
                 file_name = "entrep.pt"
+            elif self.mode_pretrained == "scratch++":
+                file_name = "entrep_scratch++.pth"
             elif self.mode_pretrained == "ssl":
                 file_name = "entrep_ssl_finetuning.pt"
             elif self.mode_pretrained == "at":
                 file_name = "entrep_AT.pth"
+            else:
+                raise ValueError(f"Unsupported pretrained mode: {self.mode_pretrained}")
             
             print(file_name)
             local_path = hf_hub_download(

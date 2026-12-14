@@ -3,9 +3,9 @@ import json
 from tqdm import tqdm
 import numpy as np
 import random
-attack_method = "ES_1_Lambda"
+attack_method = "APGD"
 attack_folder = ""
-mode_pretrained = "sl"
+mode_pretrained = "scratch"
 
 # scratch: at
 # ssl: scratch
