@@ -51,10 +51,14 @@ class BioMedCLIPModel(VisionLanguageModel):
             repo_id = "" # will public when accepted
             if self.mode_pretrained == "scratch":
                 file_name = "biomedclip.pth"
+            elif self.mode_pretrained == "scratch++":
+                file_name = "biomedclip_scratch++.pth"
             elif self.mode_pretrained == "ssl":
                 file_name = "biomedclip_ssl_finetuning.pth"
             elif self.mode_pretrained == "at":
                 file_name = "biomedclip_AT.pth"
+            else:
+                raise ValueError(f"Unsupported pretrained mode: {self.mode_pretrained}")
                 
             local_path = hf_hub_download(
                 repo_id=repo_id,
