@@ -60,12 +60,12 @@ class BioMedCLIPModel(VisionLanguageModel):
             else:
                 raise ValueError(f"Unsupported pretrained mode: {self.mode_pretrained}")
                 
-            local_path = hf_hub_download(
+            local_path = file_name if os.path.isfile(file_name) else hf_hub_download(
                 repo_id=repo_id,
                 filename=file_name,
-                local_dir=".",          
+                local_dir=".",
                 local_dir_use_symlinks=False
-            )   
+            )
 
             ckpt = torch.load(local_path)
             if isinstance(ckpt, dict) and "model_state_dict" in ckpt:

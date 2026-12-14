@@ -52,7 +52,7 @@ def main(args):
     # ========= Dataset ========= #
     dataset = DatasetFactory.create_dataset(
         dataset_name=args.dataset_name,
-        model_type='medclip',
+        model_type=args.model_name,
         data_root=DATA_ROOT,
         transform=None
     )
@@ -203,10 +203,10 @@ def main(args):
 def get_args():
     parser = argparse.ArgumentParser(description="Clean Performance Evaluation")
     parser.add_argument("--dataset_name", type=str, required=True)
-    parser.add_argument("--model_name", type=str, required=True)
+    parser.add_argument("--model_name", type=str, default="medclip")
     parser.add_argument('--batch_size', type=int, default=64)
     parser.add_argument("--pretrained_denoiser", type=str, default=None)
-    parser.add_argument("--mode_pretrained", type=str, default="scratch")
+    parser.add_argument("--mode_pretrained", type=str, default="scratch++")
     parser.add_argument("--epsilon", type=float, default=0.03)
     parser.add_argument("--json_path", type=str, required=True)
 

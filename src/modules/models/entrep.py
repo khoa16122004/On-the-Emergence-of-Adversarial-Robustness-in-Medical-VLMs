@@ -1,3 +1,4 @@
+import os
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -521,12 +522,12 @@ class ENTRepModel(nn.Module):
                 raise ValueError(f"Unsupported pretrained mode: {self.mode_pretrained}")
             
             print(file_name)
-            local_path = hf_hub_download(
-                    repo_id=repo_id,  
+            local_path = file_name if os.path.isfile(file_name) else hf_hub_download(
+                    repo_id=repo_id,
                     filename=file_name,
-                    local_dir=".",                 
-                    local_dir_use_symlinks=False  
-                )   
+                    local_dir=".",
+                    local_dir_use_symlinks=False
+                )
             return local_path
         except Exception as e:
             logger.error(f"Failed to download ENTREP checkpoint: {e}")

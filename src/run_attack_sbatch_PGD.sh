@@ -32,26 +32,26 @@ mkdir -p $CUDA_MPS_PIPE_DIRECTORY $CUDA_MPS_LOG_DIRECTORY
 
 python main_attack.py \
     --dataset_name rsna \
-    --model_name biomedclip \
-    --index_path evaluate_result/biomedclip_ssl_scratch_at.txt \
+    --model_name medclip \
+    --index_path evaluate_result/medclip_ssl_scratch_at.txt \
     --attacker_name PGD \
     --epsilon 0.03 \
     --norm linf \
     --PGD_steps 100 \
     --alpha 0.01 \
     --mode post_transform \
-    --mode_pretrained scratch \
+    --mode_pretrained scratch++ \
     --out_dir /datastore/hoangln/KBS/attack_results
 
 python main_attack.py \
     --dataset_name rsna \
-    --model_name biomedclip \
-    --index_path evaluate_result/biomedclip_ssl_scratch_at.txt \
+    --model_name medclip \
+    --index_path evaluate_result/medclip_ssl_scratch_at.txt \
     --attacker_name PGD \
     --epsilon 0.03 \
     --norm linf \
     --PGD_steps 100 \
     --alpha 0.01 \
     --mode pre_transform \
-    --mode_pretrained scratch \
+    --mode_pretrained scratch++ \
     --out_dir /datastore/hoangln/KBS/attack_results

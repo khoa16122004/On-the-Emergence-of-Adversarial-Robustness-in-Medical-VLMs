@@ -377,7 +377,7 @@ def get_args():
     parser.add_argument("--patch_size", type=int)
     parser.add_argument("--local_steps", type=int)
     parser.add_argument("--pattern", type=str, default='')
-    parser.add_argument("--mode_pretrained", type=str, default='scratch')
+    parser.add_argument("--mode_pretrained", type=str, default='scratch++')
     # NES
     parser.add_argument("--alpha", type=float, default=0.01)
     parser.add_argument("--batch_q", type=int)

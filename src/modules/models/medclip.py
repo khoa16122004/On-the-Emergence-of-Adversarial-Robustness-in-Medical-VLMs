@@ -174,12 +174,12 @@ class MedCLIPModel(VisionLanguageModel):
             else:
                 raise ValueError(f"Unsupported pretrained mode: {self.mode_pretrained}")
 
-            local_path = hf_hub_download(
+            local_path = file_name if os.path.isfile(file_name) else hf_hub_download(
                 repo_id=repo_id,
                 filename=file_name,
                 local_dir=".",          # lưu ngay thư mục hiện tại
                 local_dir_use_symlinks=False  # QUAN TRỌNG: copy file thật, không tạo symlink
-            )   
+            )
             ckpt = torch.load(local_path)
             if isinstance(ckpt, dict) and "model_state_dict" in ckpt:
                 model_state_dict = ckpt["model_state_dict"]

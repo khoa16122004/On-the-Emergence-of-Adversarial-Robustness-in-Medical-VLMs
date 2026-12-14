@@ -33,36 +33,36 @@ SLEEP_SECONDS=10
 
 python main_attack.py \
     --dataset_name rsna \
-    --model_name biomedclip \
-    --index_path evaluate_result/biomedclip_ssl_scratch_at.txt \
+    --model_name medclip \
+    --index_path evaluate_result/medclip_ssl_scratch_at.txt \
     --attacker_name ES_1_Lambda \
     --epsilon 0.03 \
     --norm linf \
     --max_evaluation 10000 \
     --lamda 50 \
     --mode post_transform \
-    --mode_pretrained scratch \
+    --mode_pretrained scratch++ \
     --out_dir /datastore/hoangln/KBS/attack_results
 sleep $SLEEP_SECONDS
     
 python main_attack.py \
     --dataset_name rsna \
-    --model_name biomedclip \
-    --index_path evaluate_result/biomedclip_ssl_scratch_at.txt \
+    --model_name medclip \
+    --index_path evaluate_result/medclip_ssl_scratch_at.txt \
     --attacker_name ES_1_Lambda \
     --epsilon 0.03 \
     --norm linf \
     --max_evaluation 10000 \
     --lamda 50 \
     --mode pre_transform \
-    --mode_pretrained scratch \
+    --mode_pretrained scratch++ \
     --out_dir /datastore/hoangln/KBS/attack_results
 sleep $SLEEP_SECONDS
 
 python main_attack.py \
     --dataset_name rsna \
-    --model_name biomedclip \
-    --index_path evaluate_result/biomedclip_ssl_scratch_at.txt \
+    --model_name medclip \
+    --index_path evaluate_result/medclip_ssl_scratch_at.txt \
     --attacker_name NES \
     --epsilon 0.03 \
     --norm linf \
@@ -71,14 +71,14 @@ python main_attack.py \
     --batch_q 50 \
     --alpha 0.01 \
     --mode post_transform \
-    --mode_pretrained scratch \
+    --mode_pretrained scratch++ \
     --out_dir /datastore/hoangln/KBS/attack_results
 sleep $SLEEP_SECONDS
     
 python main_attack.py \
     --dataset_name rsna \
-    --model_name biomedclip \
-    --index_path evaluate_result/biomedclip_ssl_scratch_at.txt \
+    --model_name medclip \
+    --index_path evaluate_result/medclip_ssl_scratch_at.txt \
     --attacker_name NES \
     --epsilon 0.03 \
     --norm linf \
@@ -87,64 +87,64 @@ python main_attack.py \
     --batch_q 50 \
     --alpha 0.01 \
     --mode pre_transform \
-    --mode_pretrained scratch \
+    --mode_pretrained scratch++ \
     --out_dir /datastore/hoangln/KBS/attack_results
 sleep $SLEEP_SECONDS
     
 python main_attack.py \
     --dataset_name rsna \
-    --model_name biomedclip \
-    --index_path evaluate_result/biomedclip_ssl_scratch_at.txt \
+    --model_name medclip \
+    --index_path evaluate_result/medclip_ssl_scratch_at.txt \
     --attacker_name PGD \
     --epsilon 0.03 \
     --norm linf \
     --PGD_steps 100 \
     --alpha 0.01 \
     --mode post_transform \
-    --mode_pretrained scratch \
+    --mode_pretrained scratch++ \
     --out_dir /datastore/hoangln/KBS/attack_results
 sleep $SLEEP_SECONDS
     
 python main_attack.py \
     --dataset_name rsna \
-    --model_name biomedclip \
-    --index_path evaluate_result/biomedclip_ssl_scratch_at.txt \
+    --model_name medclip \
+    --index_path evaluate_result/medclip_ssl_scratch_at.txt \
     --attacker_name PGD \
     --epsilon 0.03 \
     --norm linf \
     --PGD_steps 100 \
     --alpha 0.01 \
     --mode pre_transform \
-    --mode_pretrained scratch \
+    --mode_pretrained scratch++ \
     --out_dir /datastore/hoangln/KBS/attack_results
 sleep $SLEEP_SECONDS
 
 python main_attack.py \
     --dataset_name rsna \
-    --model_name biomedclip \
-    --index_path evaluate_result/biomedclip_ssl_scratch_at.txt \
+    --model_name medclip \
+    --index_path evaluate_result/medclip_ssl_scratch_at.txt \
     --attacker_name PGD_RR \
     --epsilon 0.03 \
     --norm linf \
     --PGD_steps 100 \
     --alpha 0.01 \
     --mode post_transform \
-    --mode_pretrained scratch \
+    --mode_pretrained scratch++ \
     --out_dir /datastore/hoangln/KBS/attack_results \
     --num_restart 5
 sleep $SLEEP_SECONDS
 
 python main_attack.py \
     --dataset_name rsna \
-    --model_name biomedclip \
-    --index_path evaluate_result/biomedclip_ssl_scratch_at.txt \
+    --model_name medclip \
+    --index_path evaluate_result/medclip_ssl_scratch_at.txt \
     --attacker_name PGD_RR \
     --epsilon 0.03 \
     --norm linf \
     --PGD_steps 100 \
     --alpha 0.01 \
     --mode pre_transform \
-    --mode_pretrained scratch \
+    --mode_pretrained scratch++ \
     --out_dir /datastore/hoangln/KBS/attack_results \
     --num_restart 5
 
